@@ -11,6 +11,18 @@
     a.selected {
         color: $color-device-secondary;
     }
+    .social-heading {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        &__icon {
+            flex-shrink: 0;
+            width: 18px;
+            height: 18px;
+            // overhang the line a little rather than make the heading taller
+            margin: -4px 0;
+        }
+    }
     #cheeky-email {
         font-size: 16px;
         line-height: unset;
@@ -56,11 +68,30 @@
     color: $color-panel-accent;
     // scrolled to with room to spare above the floating down arrow
     scroll-margin: 16px 0 40px;
+    // the frame carries the selected shadow; the face inside it is clipped
+    // to stepped pixel corners, which would otherwise clip the shadow too
     &__frame {
         display: flex;
+    }
+    &__face {
+        --face-color: #{$color-white};
+        display: flex;
         padding: 10px;
-        background-color: $color-white;
         border: 4px solid $color-panel-accent;
+        // notch the outer corner pixel, and fill the inner one, so each
+        // corner steps in like a pixel-art rounded box
+        clip-path: polygon(
+            4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+            100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+            calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+            0 calc(100% - 4px), 0 4px, 4px 4px
+        );
+        background:
+            linear-gradient($color-panel-accent, $color-panel-accent) top left / 4px 4px no-repeat,
+            linear-gradient($color-panel-accent, $color-panel-accent) top right / 4px 4px no-repeat,
+            linear-gradient($color-panel-accent, $color-panel-accent) bottom left / 4px 4px no-repeat,
+            linear-gradient($color-panel-accent, $color-panel-accent) bottom right / 4px 4px no-repeat,
+            var(--face-color);
         @media (max-width: 360px) {
             padding: 6px;
         }
@@ -68,7 +99,6 @@
     &__icon {
         width: 48px;
         height: 48px;
-        fill: $color-panel-accent;
         @media (max-width: 360px) {
             width: 36px;
             height: 36px;
@@ -83,8 +113,10 @@
     }
     // the selected app turns into an inverted, highlighted tile
     &--selected &__frame {
-        background-color: $color-device-secondary;
-        box-shadow: 4px 4px 0 $color-panel-accent;
+        filter: drop-shadow(4px 4px 0 $color-panel-accent);
+    }
+    &--selected &__face {
+        --face-color: #{$color-device-secondary};
     }
     &--selected &__label {
         background-color: $color-panel-accent;

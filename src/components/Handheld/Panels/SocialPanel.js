@@ -1,6 +1,8 @@
 import React, { forwardRef } from 'react';
 import PropTypes from 'prop-types';
 import PageBar from './PageBar';
+import PixelIcon from './PixelIcon';
+import { ICONS as APP_ICONS } from './HomePanel';
 import './Panels.scss';
 
 // the address is only put together when tapped, so the full address never
@@ -8,6 +10,85 @@ import './Panels.scss';
 const openEmail = (event) => {
   event.preventDefault();
   window.location.href = `mailto:${['erosdipede', 'gmail.com'].join('@')}`;
+};
+
+// 12x12 pixel-art marks for each site, one string per row
+const ICONS = {
+  // the cat, cut out of a circle
+  GITHUB: [
+    '...######...',
+    '.##########.',
+    '.#.######.#.',
+    '##........##',
+    '#..........#',
+    '#..........#',
+    '##........##',
+    '###......###',
+    '#.##....####',
+    '##.....#####',
+    '.###...####.',
+    '...##..##...',
+  ],
+  // 'in' cut out of a rounded square
+  LINKEDIN: [
+    '.##########.',
+    '############',
+    '###.########',
+    '############',
+    '###.##...###',
+    '###.##.##.##',
+    '###.##.##.##',
+    '###.##.##.##',
+    '###.##.##.##',
+    '############',
+    '############',
+    '.##########.',
+  ],
+  // a butterfly
+  BLUESKY: [
+    '............',
+    '##........##',
+    '###......###',
+    '####....####',
+    '#####..#####',
+    '############',
+    '.##########.',
+    '..###..###..',
+    '.####..####.',
+    '.####..####.',
+    '..##....##..',
+    '............',
+  ],
+  // a bird, facing right
+  TWITTER: [
+    '........##..',
+    '.......#####',
+    '#.....####..',
+    '##....####..',
+    '.##..#####..',
+    '.#########..',
+    '..#######...',
+    '...#####....',
+    '....###.....',
+    '.#####......',
+    '..##........',
+    '............',
+  ],
+  EMAIL: APP_ICONS.SOCIALS,
+};
+
+// a site's name, with its pixel mark in front
+function SocialHeading({ name }) {
+  return (
+    <h2 className="social-heading">
+      <PixelIcon className="social-heading__icon" rows={ICONS[name]} />
+      {name}/
+    </h2>
+  );
+}
+
+SocialHeading.propTypes = {
+  name: PropTypes.oneOf(Object.keys(ICONS)).isRequired,
 };
 
 const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
@@ -19,7 +100,7 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
       <div className="handheld-screen__interface__content__body flex flex-col text-left flex-1 mt-4">
         <div className="flex flex-col flex-1 gap-4">
           <div>
-            <h2>GITHUB/</h2>
+            <SocialHeading name="GITHUB" />
             <a
               className={`${socialPanelIndex === 0 && 'selected'} `}
               href="https://github.com/forkball"
@@ -30,7 +111,7 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
             </a>
           </div>
           <div>
-            <h2>LINKEDIN/</h2>
+            <SocialHeading name="LINKEDIN" />
             <a
               className={`${socialPanelIndex === 1 && 'selected'} `}
               href="https://www.linkedin.com/in/erosdipede/"
@@ -41,7 +122,7 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
             </a>
           </div>
           <div>
-            <h2 className="break-all">BLUESKY/</h2>
+            <SocialHeading name="BLUESKY" />
             <a
               className={`${socialPanelIndex === 2 && 'selected'} `}
               href="https://bsky.app/profile/forkball.ca"
@@ -52,7 +133,7 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
             </a>
           </div>
           <div>
-            <h2>TWITTER/</h2>
+            <SocialHeading name="TWITTER" />
             <a
               className={`${socialPanelIndex === 3 && 'selected'} `}
               href="https://twitter.com/forkball_vg"
@@ -63,7 +144,7 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
             </a>
           </div>
           <div>
-            <h2>EMAIL/</h2>
+            <SocialHeading name="EMAIL" />
             <a
               id="cheeky-email"
               className={`${socialPanelIndex === 4 && 'selected'} `}
