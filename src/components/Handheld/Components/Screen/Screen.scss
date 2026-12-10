@@ -1,5 +1,6 @@
 @import '../../../../styles/colors.scss';
 @import '../../../../styles/mixins/breakpoints.scss';
+@import '../../../../styles/mixins/pixel-frame.scss';
 
 $page-bar-height: 28px;
 
@@ -137,11 +138,13 @@ $page-bar-height: 28px;
 .dex-entry {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
+  gap: 8px;
   p {
     line-height: unset;
   }
+  // the sprite sits in the same stepped pixel frame as the home tiles
   &__portrait {
+    @include pixel-frame;
     display: flex;
     flex-direction: column;
     flex-shrink: 0;
@@ -152,18 +155,18 @@ $page-bar-height: 28px;
       image-rendering: pixelated;
       transform: scaleX(-1);
       // the tablet screen is only 360px wide: at full size the name and
-      // title beside the sprite get cut off
+      // title beside the framed sprite get cut off
       @include tablet {
-        width: 102px;
-        height: 96px;
+        width: 96px;
+        height: 90px;
       }
       @media (max-width: 500px) {
-        width: 102px;
-        height: 96px;
+        width: 96px;
+        height: 90px;
       }
       @media (max-width: 360px) {
-        width: 77px;
-        height: 72px;
+        width: 72px;
+        height: 68px;
       }
     }
   }
@@ -269,8 +272,8 @@ $page-bar-height: 28px;
       gap: 6px;
     }
     .dex-entry__portrait img {
-      width: 77px;
-      height: 72px;
+      width: 72px;
+      height: 68px;
     }
     .dex-entry__info p {
       font-size: 11px;

@@ -1,4 +1,5 @@
 @import "../../../styles/colors.scss";
+@import "../../../styles/mixins/pixel-frame.scss";
 
 .panel-social {
     // no blank space after the last link: the list should fit without scrolling
@@ -84,24 +85,9 @@
         display: flex;
     }
     &__face {
-        --face-color: #{$color-white};
+        @include pixel-frame;
         display: flex;
         padding: 10px;
-        border: 4px solid $color-panel-accent;
-        // notch the outer corner pixel, and fill the inner one, so each
-        // corner steps in like a pixel-art rounded box
-        clip-path: polygon(
-            4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
-            100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
-            calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
-            0 calc(100% - 4px), 0 4px, 4px 4px
-        );
-        background:
-            linear-gradient($color-panel-accent, $color-panel-accent) top left / 4px 4px no-repeat,
-            linear-gradient($color-panel-accent, $color-panel-accent) top right / 4px 4px no-repeat,
-            linear-gradient($color-panel-accent, $color-panel-accent) bottom left / 4px 4px no-repeat,
-            linear-gradient($color-panel-accent, $color-panel-accent) bottom right / 4px 4px no-repeat,
-            var(--face-color);
         @media (max-width: 360px) {
             padding: 6px;
         }
@@ -126,7 +112,7 @@
         filter: drop-shadow(4px 4px 0 $color-panel-accent);
     }
     &--selected &__face {
-        --face-color: #{$color-device-secondary};
+        --frame-fill: #{$color-device-secondary};
     }
     &--selected &__label {
         background-color: $color-panel-accent;
