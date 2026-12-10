@@ -94,7 +94,7 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
       ref={ref}
       className="handheld-screen__interface__content panel-social flex flex-col h-full w-full overflow-y-auto"
     >
-      <div className="handheld-screen__interface__content__body flex flex-col text-left flex-1 mt-4">
+      <div className="handheld-screen__interface__content__body flex flex-col text-left flex-1">
         <ul className="social-links">
           {LINKS.map(({ name, href, onClick }, index) => (
             <li key={name}>
