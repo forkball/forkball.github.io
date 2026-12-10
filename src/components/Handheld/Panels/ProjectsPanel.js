@@ -22,7 +22,7 @@ const ProjectsPanel = forwardRef(({ projectIndex, more, goHome }, ref) => {
     >
       <div className="handheld-screen__interface__content__body flex flex-col text-left mt-4">
         <ol className="flex flex-col gap-4">
-          {PROJECTS.map(({ name, blurb, link, linkLabel }, index) => (
+          {PROJECTS.map(({ name, blurb, link }, index) => (
             <li key={name} className="project">
               <a
                 className={`project__link title-block${
@@ -33,7 +33,6 @@ const ProjectsPanel = forwardRef(({ projectIndex, more, goHome }, ref) => {
                 rel="noreferrer"
               >
                 {name}
-                <span className="title-block__tag">{linkLabel}</span>
               </a>
               {blurb && <p className="project__blurb">{blurb}</p>}
             </li>
