@@ -140,6 +140,9 @@ $page-bar-height: 28px;
   display: flex;
   align-items: stretch;
   gap: 8px;
+  @media (max-width: 360px) {
+    gap: 4px;
+  }
   p {
     line-height: unset;
   }
@@ -151,12 +154,17 @@ $page-bar-height: 28px;
     flex-direction: column;
     justify-content: flex-end;
     flex-shrink: 0;
+    // a little room between the sprite and the frame's right side; less
+    // on phones, where the name beside it only just fits on one line
+    padding-right: 6px;
+    @media (max-width: 500px) {
+      padding-right: 4px;
+    }
     // the sprite is 153x144 pixel art: whole-number scale, no smoothing
     img {
       width: 153px;
       height: 144px;
       image-rendering: pixelated;
-      transform: scaleX(-1);
       // the tablet screen is only 360px wide: at full size the name and
       // title beside the framed sprite get cut off
       @include tablet {
@@ -224,7 +232,7 @@ $page-bar-height: 28px;
   position: relative;
   flex-shrink: 0;
   height: 14px;
-  margin: 8px -8px 16px;
+  margin: 8px -8px;
   &::before {
     content: '';
     position: absolute;
@@ -281,7 +289,10 @@ $page-bar-height: 28px;
 @include short-landscape {
   @media (max-width: 600px) {
     .dex-entry {
-      gap: 8px;
+      gap: 4px;
+    }
+    .dex-entry__portrait {
+      padding-right: 4px;
     }
     .dex-entry__stat {
       gap: 6px;
