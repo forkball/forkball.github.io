@@ -11,8 +11,8 @@ const BioPanel = forwardRef(({ image, more, goHome }, ref) => {
     >
       <span className="scroll-anchor" />
       {/* laid out like a Pokédex entry: sprite, then name, title and stats;
-          the top margin starts the name level with the other pages' content */}
-      <div id="landing-panel" className="dex-entry mt-3">
+          the top margin starts the frame and name level with the other pages' content */}
+      <div id="landing-panel" className="dex-entry mt-4">
         <div className="dex-entry__portrait">
           <img src={image} alt="me" />
         </div>

@@ -135,18 +135,21 @@ $page-bar-height: 28px;
 }
 
 // Pokédex entry header: sprite on the left, name, title and stats on the right
+// the framed sprite and the text beside it share a top and bottom edge
 .dex-entry {
   display: flex;
-  align-items: flex-end;
+  align-items: stretch;
   gap: 8px;
   p {
     line-height: unset;
   }
   // the sprite sits in the same stepped pixel frame as the home tiles
+  // the frame is as tall as the text beside it, the sprite standing at its foot
   &__portrait {
     @include pixel-frame;
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
     flex-shrink: 0;
     // the sprite is 153x144 pixel art: whole-number scale, no smoothing
     img {
@@ -175,6 +178,18 @@ $page-bar-height: 28px;
     min-width: 0;
     display: flex;
     flex-direction: column;
+    // the name starts level with the frame's top and the last line ends level
+    // with its bottom, even where the sprite is taller than the text
+    justify-content: space-between;
+    // the font leaves room above its capitals and below its baseline: pull
+    // the first and last lines out by that much so the letters, not their
+    // line boxes, meet the frame's edges
+    p:first-child {
+      margin-top: -0.25em;
+    }
+    p:last-child {
+      margin-bottom: -0.34em;
+    }
     gap: 6px;
     @include tablet {
       p {
