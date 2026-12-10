@@ -1,4 +1,5 @@
 @import "../../../styles/colors.scss";
+@import "../../../styles/mixins/pixel-frame.scss";
 
 .panel-social {
     // no blank space after the last link: the list should fit without scrolling
@@ -7,16 +8,17 @@
     }
 }
 
-// full-width menu bars, short of the edge by the selected block's shadow
+// full-width title blocks, short of the edge by the selected block's shadow
 .social-links {
     display: grid;
     gap: 8px;
     padding-right: 4px;
 }
 
-// a dark title block holding the site's mark and name; the selected one
-// turns yellow and lifts, like the selected app on the home screen
-.social-link {
+// a dark, full-width bar that is itself a link, on the socials and projects
+// pages; the selected one turns yellow and lifts, like the selected app on
+// the home screen
+.title-block {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -83,24 +85,9 @@
         display: flex;
     }
     &__face {
-        --face-color: #{$color-white};
+        @include pixel-frame;
         display: flex;
         padding: 10px;
-        border: 4px solid $color-panel-accent;
-        // notch the outer corner pixel, and fill the inner one, so each
-        // corner steps in like a pixel-art rounded box
-        clip-path: polygon(
-            4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
-            100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
-            calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
-            0 calc(100% - 4px), 0 4px, 4px 4px
-        );
-        background:
-            linear-gradient($color-panel-accent, $color-panel-accent) top left / 4px 4px no-repeat,
-            linear-gradient($color-panel-accent, $color-panel-accent) top right / 4px 4px no-repeat,
-            linear-gradient($color-panel-accent, $color-panel-accent) bottom left / 4px 4px no-repeat,
-            linear-gradient($color-panel-accent, $color-panel-accent) bottom right / 4px 4px no-repeat,
-            var(--face-color);
         @media (max-width: 360px) {
             padding: 6px;
         }
@@ -125,7 +112,7 @@
         filter: drop-shadow(4px 4px 0 $color-panel-accent);
     }
     &--selected &__face {
-        --face-color: #{$color-device-secondary};
+        --frame-fill: #{$color-device-secondary};
     }
     &--selected &__label {
         background-color: $color-panel-accent;
@@ -221,37 +208,25 @@
     }
 }
 
-// projects: name, a short line about it, and a selectable link
+// projects: a title block linking to each, with a short line about it below
 .panel-projects {
     // no blank space after the last project: when the whole list fits, the
     // page shouldn't scroll or show the down arrow
     .handheld-screen__interface__content__body {
         margin-bottom: 0;
+        // room for the selected block's shadow
+        padding-right: 4px;
     }
     .project {
-        &__name {
-            line-height: unset;
+        &__link {
+            // scrolled to with room to spare above the floating down arrow
+            scroll-margin: 16px 0 40px;
         }
         &__blurb {
             font-size: 14px;
             line-height: 1.4;
-            margin: 4px 0;
+            margin-top: 6px;
             hyphens: auto;
-        }
-        &__link {
-            color: $color-panel-accent;
-            // a taller tap area than the text, without moving the layout
-            display: inline-block;
-            padding: 8px 0;
-            margin: -8px 0;
-            // scrolled to with room to spare above the floating down arrow
-            scroll-margin: 16px 0 40px;
-            &::before {
-                content: '> ';
-            }
-            &.selected {
-                color: $color-device-secondary;
-            }
         }
     }
 }

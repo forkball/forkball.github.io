@@ -1,0 +1,22 @@
+@import '../colors.scss';
+
+// a 4px border whose corners step in like a pixel-art rounded box: the
+// outer corner pixel is notched away and the inner one filled. The fill
+// colour comes from --frame-fill so a state can change it without
+// repeating the corners
+@mixin pixel-frame($fill: $color-white) {
+  --frame-fill: #{$fill};
+  border: 4px solid $color-panel-accent;
+  clip-path: polygon(
+    4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+    0 calc(100% - 4px), 0 4px, 4px 4px
+  );
+  background:
+    linear-gradient($color-panel-accent, $color-panel-accent) top left / 4px 4px no-repeat,
+    linear-gradient($color-panel-accent, $color-panel-accent) top right / 4px 4px no-repeat,
+    linear-gradient($color-panel-accent, $color-panel-accent) bottom left / 4px 4px no-repeat,
+    linear-gradient($color-panel-accent, $color-panel-accent) bottom right / 4px 4px no-repeat,
+    var(--frame-fill);
+}

@@ -32,7 +32,7 @@ const BioPanel = forwardRef(({ image, more, goHome }, ref) => {
       <StuddedDivider />
       <div className="handheld-screen__interface__content__body flex flex-col">
         <div className="handheld-screen__content__body flex flex-col text-left hyphens">
-          <span className="scroll-anchor mb-2" />
+          <span className="scroll-anchor" />
           <p>Hey! </p>
           <p>
             I&apos;m Eros, and I like making physical and digital games, and websites like this one!

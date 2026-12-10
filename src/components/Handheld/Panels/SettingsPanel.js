@@ -10,7 +10,7 @@ const SettingsPanel = forwardRef(({ settings, settingsIndex, changeSetting, goHo
       ref={ref}
       className="handheld-screen__interface__content panel-settings flex flex-col h-full w-full overflow-y-auto"
     >
-      <div className="handheld-screen__interface__content__body flex flex-col text-left mt-4">
+      <div className="handheld-screen__interface__content__body flex flex-col text-left">
         <h2>SETTINGS/</h2>
         {settings.map(({ label, value }, index) => (
           <button

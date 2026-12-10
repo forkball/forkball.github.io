@@ -1,5 +1,6 @@
 @import '../../../../styles/colors.scss';
 @import '../../../../styles/mixins/breakpoints.scss';
+@import '../../../../styles/mixins/pixel-frame.scss';
 
 $page-bar-height: 28px;
 
@@ -134,36 +135,50 @@ $page-bar-height: 28px;
 }
 
 // Pokédex entry header: sprite on the left, name, title and stats on the right
+// the framed sprite and the text beside it share a top and bottom edge
 .dex-entry {
   display: flex;
-  align-items: flex-end;
+  align-items: stretch;
   gap: 12px;
+  @media (max-width: 360px) {
+    gap: 8px;
+  }
   p {
     line-height: unset;
   }
+  // the sprite sits in the same stepped pixel frame as the home tiles
+  // the frame is as tall as the text beside it, the sprite standing at its foot
   &__portrait {
+    @include pixel-frame;
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
     flex-shrink: 0;
+    // a little room between the sprite and the frame's right side; less
+    // on phones, where the name beside it only just fits on one line
+    padding-right: 6px;
+    @media (max-width: 500px) {
+      padding-right: 4px;
+    }
     // the sprite is 153x144 pixel art: whole-number scale, no smoothing
     img {
       width: 153px;
       height: 144px;
       image-rendering: pixelated;
-      transform: scaleX(-1);
       // the tablet screen is only 360px wide: at full size the name and
-      // title beside the sprite get cut off
+      // title beside the framed sprite get cut off
       @include tablet {
-        width: 102px;
-        height: 96px;
+        width: 96px;
+        height: 90px;
       }
+      // phones: a little smaller, so the name still fits on one line
       @media (max-width: 500px) {
-        width: 102px;
-        height: 96px;
+        width: 90px;
+        height: 85px;
       }
       @media (max-width: 360px) {
-        width: 77px;
-        height: 72px;
+        width: 68px;
+        height: 64px;
       }
     }
   }
@@ -172,6 +187,18 @@ $page-bar-height: 28px;
     min-width: 0;
     display: flex;
     flex-direction: column;
+    // the name starts level with the frame's top and the last line ends level
+    // with its bottom, even where the sprite is taller than the text
+    justify-content: space-between;
+    // the font leaves room above its capitals and below its baseline: pull
+    // the first and last lines out by that much so the letters, not their
+    // line boxes, meet the frame's edges
+    p:first-child {
+      margin-top: -0.25em;
+    }
+    p:last-child {
+      margin-bottom: -0.34em;
+    }
     gap: 6px;
     @include tablet {
       p {
@@ -206,7 +233,7 @@ $page-bar-height: 28px;
   position: relative;
   flex-shrink: 0;
   height: 14px;
-  margin: 8px -8px 16px;
+  margin: 8px -8px;
   &::before {
     content: '';
     position: absolute;
@@ -265,12 +292,15 @@ $page-bar-height: 28px;
     .dex-entry {
       gap: 8px;
     }
+    .dex-entry__portrait {
+      padding-right: 4px;
+    }
     .dex-entry__stat {
       gap: 6px;
     }
     .dex-entry__portrait img {
-      width: 77px;
-      height: 72px;
+      width: 68px;
+      height: 64px;
     }
     .dex-entry__info p {
       font-size: 11px;

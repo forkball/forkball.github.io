@@ -94,20 +94,20 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
       ref={ref}
       className="handheld-screen__interface__content panel-social flex flex-col h-full w-full overflow-y-auto"
     >
-      <div className="handheld-screen__interface__content__body flex flex-col text-left flex-1 mt-4">
+      <div className="handheld-screen__interface__content__body flex flex-col text-left flex-1">
         <ul className="social-links">
           {LINKS.map(({ name, href, onClick }, index) => (
             <li key={name}>
               <a
-                className={`social-link${
-                  socialPanelIndex === index ? ' social-link--selected' : ''
+                className={`title-block${
+                  socialPanelIndex === index ? ' title-block--selected' : ''
                 }`}
                 href={href}
                 onClick={onClick}
                 target="_blank"
                 rel="noreferrer"
               >
-                <PixelIcon className="social-link__icon" rows={ICONS[name]} />
+                <PixelIcon className="title-block__icon" rows={ICONS[name]} />
                 {name}/
               </a>
             </li>

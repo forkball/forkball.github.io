@@ -9,7 +9,7 @@ const BriefPanel = forwardRef(({ more, goHome }, ref) => {
       className="handheld-screen__interface__content flex flex-col h-full w-full overflow-y-auto"
     >
       <div className="handheld-screen__interface__content__body flex flex-col text-left">
-        <span className="scroll-anchor mb-4" />
+        <span className="scroll-anchor" />
         <div className="handheld-screen__interface__content__body__section">
           <h2>LANGUAGES/</h2>
           <ol className="list-disc list-inside">
