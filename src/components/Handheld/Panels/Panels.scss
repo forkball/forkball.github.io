@@ -7,16 +7,17 @@
     }
 }
 
-// full-width menu bars, short of the edge by the selected block's shadow
+// full-width title blocks, short of the edge by the selected block's shadow
 .social-links {
     display: grid;
     gap: 8px;
     padding-right: 4px;
 }
 
-// a dark title block holding the site's mark and name; the selected one
-// turns yellow and lifts, like the selected app on the home screen
-.social-link {
+// a dark, full-width bar that is itself a link, on the socials and projects
+// pages; the selected one turns yellow and lifts, like the selected app on
+// the home screen
+.title-block {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -30,6 +31,11 @@
         flex-shrink: 0;
         width: 12px;
         height: 12px;
+    }
+    // where the link goes, small and pushed to the right
+    &__tag {
+        margin-left: auto;
+        font-size: 12px;
     }
     &--selected {
         background-color: $color-device-secondary;
@@ -221,37 +227,25 @@
     }
 }
 
-// projects: name, a short line about it, and a selectable link
+// projects: a title block linking to each, with a short line about it below
 .panel-projects {
     // no blank space after the last project: when the whole list fits, the
     // page shouldn't scroll or show the down arrow
     .handheld-screen__interface__content__body {
         margin-bottom: 0;
+        // room for the selected block's shadow
+        padding-right: 4px;
     }
     .project {
-        &__name {
-            line-height: unset;
+        &__link {
+            // scrolled to with room to spare above the floating down arrow
+            scroll-margin: 16px 0 40px;
         }
         &__blurb {
             font-size: 14px;
             line-height: 1.4;
-            margin: 4px 0;
+            margin-top: 6px;
             hyphens: auto;
-        }
-        &__link {
-            color: $color-panel-accent;
-            // a taller tap area than the text, without moving the layout
-            display: inline-block;
-            padding: 8px 0;
-            margin: -8px 0;
-            // scrolled to with room to spare above the floating down arrow
-            scroll-margin: 16px 0 40px;
-            &::before {
-                content: '> ';
-            }
-            &.selected {
-                color: $color-device-secondary;
-            }
         }
     }
 }

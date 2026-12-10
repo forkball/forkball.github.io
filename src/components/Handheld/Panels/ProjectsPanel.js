@@ -4,14 +4,14 @@ import PageBar from './PageBar';
 import { PROJECTS } from '../../../constants';
 import './Panels.scss';
 
-// things I've made: a name, a line about each, and a link that up and down
-// select and A or a tap opens
+// things I've made: a title block linking to each, which up and down select
+// and A or a tap opens, with a line about it below
 const ProjectsPanel = forwardRef(({ projectIndex, more, goHome }, ref) => {
   // the list is taller than the screen, so keep the selected link in view
   useEffect(() => {
     const panel = ref && ref.current;
     if (!panel) return;
-    const selected = panel.querySelector('.project__link.selected');
+    const selected = panel.querySelector('.project__link.title-block--selected');
     if (selected) selected.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }, [projectIndex]);
 
@@ -24,16 +24,18 @@ const ProjectsPanel = forwardRef(({ projectIndex, more, goHome }, ref) => {
         <ol className="flex flex-col gap-4">
           {PROJECTS.map(({ name, blurb, link, linkLabel }, index) => (
             <li key={name} className="project">
-              <p className="project__name">{name}</p>
-              {blurb && <p className="project__blurb">{blurb}</p>}
               <a
-                className={`project__link${projectIndex === index ? ' selected' : ''}`}
+                className={`project__link title-block${
+                  projectIndex === index ? ' title-block--selected' : ''
+                }`}
                 href={link}
                 target="_blank"
                 rel="noreferrer"
               >
-                {linkLabel}
+                {name}
+                <span className="title-block__tag">{linkLabel}</span>
               </a>
+              {blurb && <p className="project__blurb">{blurb}</p>}
             </li>
           ))}
         </ol>

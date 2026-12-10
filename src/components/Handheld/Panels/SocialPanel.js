@@ -99,15 +99,15 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
           {LINKS.map(({ name, href, onClick }, index) => (
             <li key={name}>
               <a
-                className={`social-link${
-                  socialPanelIndex === index ? ' social-link--selected' : ''
+                className={`title-block${
+                  socialPanelIndex === index ? ' title-block--selected' : ''
                 }`}
                 href={href}
                 onClick={onClick}
                 target="_blank"
                 rel="noreferrer"
               >
-                <PixelIcon className="social-link__icon" rows={ICONS[name]} />
+                <PixelIcon className="title-block__icon" rows={ICONS[name]} />
                 {name}/
               </a>
             </li>
