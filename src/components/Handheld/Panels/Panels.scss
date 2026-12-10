@@ -19,8 +19,11 @@
 // the home screen
 .title-block {
     display: flex;
+    // if a long name leaves no room, the tag drops to its own line rather
+    // than running off the edge
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 2px 8px;
     // a comfortable tap target
     padding: 7px 10px;
     line-height: unset;
@@ -36,6 +39,14 @@
     &__tag {
         margin-left: auto;
         font-size: 12px;
+    }
+    // narrow phones: smaller text, as on the home tiles
+    @media (max-width: 360px) {
+        font-size: 14px;
+        padding: 7px 8px;
+        &__tag {
+            font-size: 11px;
+        }
     }
     &--selected {
         background-color: $color-device-secondary;
