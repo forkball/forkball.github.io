@@ -139,9 +139,9 @@ $page-bar-height: 28px;
 .dex-entry {
   display: flex;
   align-items: stretch;
-  gap: 8px;
+  gap: 12px;
   @media (max-width: 360px) {
-    gap: 4px;
+    gap: 8px;
   }
   p {
     line-height: unset;
@@ -171,13 +171,14 @@ $page-bar-height: 28px;
         width: 96px;
         height: 90px;
       }
+      // phones: a little smaller, so the name still fits on one line
       @media (max-width: 500px) {
-        width: 96px;
-        height: 90px;
+        width: 90px;
+        height: 85px;
       }
       @media (max-width: 360px) {
-        width: 72px;
-        height: 68px;
+        width: 68px;
+        height: 64px;
       }
     }
   }
@@ -289,7 +290,7 @@ $page-bar-height: 28px;
 @include short-landscape {
   @media (max-width: 600px) {
     .dex-entry {
-      gap: 4px;
+      gap: 8px;
     }
     .dex-entry__portrait {
       padding-right: 4px;
@@ -298,8 +299,8 @@ $page-bar-height: 28px;
       gap: 6px;
     }
     .dex-entry__portrait img {
-      width: 72px;
-      height: 68px;
+      width: 68px;
+      height: 64px;
     }
     .dex-entry__info p {
       font-size: 11px;
