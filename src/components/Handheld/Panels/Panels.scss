@@ -11,16 +11,17 @@
     a.selected {
         color: $color-device-secondary;
     }
+    // icon and name side by side, with room under the icon before the link
     .social-heading {
         display: flex;
         align-items: center;
         gap: 8px;
+        margin-bottom: 4px;
+        // one screen pixel per art pixel, the same height as the letters
         &__icon {
             flex-shrink: 0;
-            width: 18px;
-            height: 18px;
-            // overhang the line a little rather than make the heading taller
-            margin: -4px 0;
+            width: 12px;
+            height: 12px;
         }
     }
     #cheeky-email {
