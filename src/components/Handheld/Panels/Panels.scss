@@ -11,12 +11,17 @@
     a.selected {
         color: $color-device-secondary;
     }
-    // icon and name side by side, with room under the icon before the link
+    // icon and name on a dark title block, like the selected app's label
     .social-heading {
         display: flex;
+        width: fit-content;
         align-items: center;
-        gap: 8px;
-        margin-bottom: 4px;
+        gap: 6px;
+        padding: 3px 6px;
+        // the block's own padding leaves room before the link
+        margin-bottom: 0;
+        background-color: $color-panel-accent;
+        color: $color-white;
         // one screen pixel per art pixel, the same height as the letters
         &__icon {
             flex-shrink: 0;

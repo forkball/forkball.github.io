@@ -98,7 +98,7 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
       className="handheld-screen__interface__content panel-social flex flex-col h-full w-full overflow-y-auto"
     >
       <div className="handheld-screen__interface__content__body flex flex-col text-left flex-1 mt-4">
-        <div className="flex flex-col flex-1 gap-3">
+        <div className="flex flex-col flex-1 gap-2">
           <div>
             <SocialHeading name="GITHUB" />
             <a
