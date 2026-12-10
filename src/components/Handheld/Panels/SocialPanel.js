@@ -77,20 +77,17 @@ const ICONS = {
   EMAIL: APP_ICONS.SOCIALS,
 };
 
-// a site's name, with its pixel mark in front
-function SocialHeading({ name }) {
-  return (
-    <h2 className="social-heading">
-      <PixelIcon className="social-heading__icon" rows={ICONS[name]} />
-      {name}/
-    </h2>
-  );
-}
+// the sites, in the order the D-pad moves through them; the email link has
+// no href of its own, see openEmail
+const LINKS = [
+  { name: 'GITHUB', href: 'https://github.com/forkball' },
+  { name: 'LINKEDIN', href: 'https://www.linkedin.com/in/erosdipede/' },
+  { name: 'BLUESKY', href: 'https://bsky.app/profile/forkball.ca' },
+  { name: 'TWITTER', href: 'https://twitter.com/forkball_vg' },
+  { name: 'EMAIL', href: 'mailto:', onClick: openEmail },
+];
 
-SocialHeading.propTypes = {
-  name: PropTypes.oneOf(Object.keys(ICONS)).isRequired,
-};
-
+// a stack of title blocks, each one a link: the site's mark and name
 const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
   return (
     <div
@@ -98,63 +95,24 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
       className="handheld-screen__interface__content panel-social flex flex-col h-full w-full overflow-y-auto"
     >
       <div className="handheld-screen__interface__content__body flex flex-col text-left flex-1 mt-4">
-        <div className="flex flex-col flex-1 gap-2">
-          <div>
-            <SocialHeading name="GITHUB" />
-            <a
-              className={`${socialPanelIndex === 0 && 'selected'} `}
-              href="https://github.com/forkball"
-              target="_blank"
-              rel="noreferrer"
-            >
-              FORKBALL
-            </a>
-          </div>
-          <div>
-            <SocialHeading name="LINKEDIN" />
-            <a
-              className={`${socialPanelIndex === 1 && 'selected'} `}
-              href="https://www.linkedin.com/in/erosdipede/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              EROS DI PEDE
-            </a>
-          </div>
-          <div>
-            <SocialHeading name="BLUESKY" />
-            <a
-              className={`${socialPanelIndex === 2 && 'selected'} `}
-              href="https://bsky.app/profile/forkball.ca"
-              target="_blank"
-              rel="noreferrer"
-            >
-              FORKBALL
-            </a>
-          </div>
-          <div>
-            <SocialHeading name="TWITTER" />
-            <a
-              className={`${socialPanelIndex === 3 && 'selected'} `}
-              href="https://twitter.com/forkball_vg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              FORKBALL_VG
-            </a>
-          </div>
-          <div>
-            <SocialHeading name="EMAIL" />
-            <a
-              id="cheeky-email"
-              className={`${socialPanelIndex === 4 && 'selected'} `}
-              href="mailto:"
-              onClick={openEmail}
-            >
-              EROSDIPEDE [AT] GMAIL [DOT] COM
-            </a>
-          </div>
-        </div>
+        <ul className="social-links">
+          {LINKS.map(({ name, href, onClick }, index) => (
+            <li key={name}>
+              <a
+                className={`social-link${
+                  socialPanelIndex === index ? ' social-link--selected' : ''
+                }`}
+                href={href}
+                onClick={onClick}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <PixelIcon className="social-link__icon" rows={ICONS[name]} />
+                {name}/
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
       <PageBar
         hints={[
