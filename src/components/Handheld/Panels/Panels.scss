@@ -7,11 +7,11 @@
     }
 }
 
-// one column, as wide as the longest name, so every block is the same width
+// full-width menu bars, short of the edge by the selected block's shadow
 .social-links {
     display: grid;
-    grid-template-columns: max-content;
     gap: 8px;
+    padding-right: 4px;
 }
 
 // a dark title block holding the site's mark and name; the selected one
