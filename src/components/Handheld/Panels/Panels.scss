@@ -1,19 +1,40 @@
 @import "../../../styles/colors.scss";
 
 .panel-social {
-    a {
+    // no blank space after the last link: the list should fit without scrolling
+    .handheld-screen__interface__content__body {
+        margin-bottom: 0;
+    }
+}
+
+// full-width menu bars, short of the edge by the selected block's shadow
+.social-links {
+    display: grid;
+    gap: 8px;
+    padding-right: 4px;
+}
+
+// a dark title block holding the site's mark and name; the selected one
+// turns yellow and lifts, like the selected app on the home screen
+.social-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    // a comfortable tap target
+    padding: 7px 10px;
+    line-height: unset;
+    background-color: $color-panel-accent;
+    color: $color-white;
+    // one screen pixel per art pixel, the same height as the letters
+    &__icon {
+        flex-shrink: 0;
+        width: 12px;
+        height: 12px;
+    }
+    &--selected {
+        background-color: $color-device-secondary;
         color: $color-panel-accent;
-        // a taller tap area than the text, without moving the layout
-        display: inline-block;
-        padding: 12px 0;
-        margin: -12px 0;
-    }
-    a.selected {
-        color: $color-device-secondary;
-    }
-    #cheeky-email {
-        font-size: 16px;
-        line-height: unset;
+        box-shadow: 4px 4px 0 $color-panel-accent;
     }
 }
 
@@ -56,11 +77,30 @@
     color: $color-panel-accent;
     // scrolled to with room to spare above the floating down arrow
     scroll-margin: 16px 0 40px;
+    // the frame carries the selected shadow; the face inside it is clipped
+    // to stepped pixel corners, which would otherwise clip the shadow too
     &__frame {
         display: flex;
+    }
+    &__face {
+        --face-color: #{$color-white};
+        display: flex;
         padding: 10px;
-        background-color: $color-white;
         border: 4px solid $color-panel-accent;
+        // notch the outer corner pixel, and fill the inner one, so each
+        // corner steps in like a pixel-art rounded box
+        clip-path: polygon(
+            4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+            100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+            calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+            0 calc(100% - 4px), 0 4px, 4px 4px
+        );
+        background:
+            linear-gradient($color-panel-accent, $color-panel-accent) top left / 4px 4px no-repeat,
+            linear-gradient($color-panel-accent, $color-panel-accent) top right / 4px 4px no-repeat,
+            linear-gradient($color-panel-accent, $color-panel-accent) bottom left / 4px 4px no-repeat,
+            linear-gradient($color-panel-accent, $color-panel-accent) bottom right / 4px 4px no-repeat,
+            var(--face-color);
         @media (max-width: 360px) {
             padding: 6px;
         }
@@ -68,7 +108,6 @@
     &__icon {
         width: 48px;
         height: 48px;
-        fill: $color-panel-accent;
         @media (max-width: 360px) {
             width: 36px;
             height: 36px;
@@ -83,8 +122,10 @@
     }
     // the selected app turns into an inverted, highlighted tile
     &--selected &__frame {
-        background-color: $color-device-secondary;
-        box-shadow: 4px 4px 0 $color-panel-accent;
+        filter: drop-shadow(4px 4px 0 $color-panel-accent);
+    }
+    &--selected &__face {
+        --face-color: #{$color-device-secondary};
     }
     &--selected &__label {
         background-color: $color-panel-accent;

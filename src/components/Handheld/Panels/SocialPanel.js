@@ -1,6 +1,8 @@
 import React, { forwardRef } from 'react';
 import PropTypes from 'prop-types';
 import PageBar from './PageBar';
+import PixelIcon from './PixelIcon';
+import { ICONS as APP_ICONS } from './HomePanel';
 import './Panels.scss';
 
 // the address is only put together when tapped, so the full address never
@@ -10,6 +12,82 @@ const openEmail = (event) => {
   window.location.href = `mailto:${['erosdipede', 'gmail.com'].join('@')}`;
 };
 
+// 12x12 pixel-art marks for each site, one string per row
+const ICONS = {
+  // the cat, cut out of a circle
+  GITHUB: [
+    '...######...',
+    '.##########.',
+    '.#.######.#.',
+    '##........##',
+    '#..........#',
+    '#..........#',
+    '##........##',
+    '###......###',
+    '#.##....####',
+    '##.....#####',
+    '.###...####.',
+    '...##..##...',
+  ],
+  // 'in' cut out of a rounded square
+  LINKEDIN: [
+    '.##########.',
+    '############',
+    '###.########',
+    '############',
+    '###.##...###',
+    '###.##.##.##',
+    '###.##.##.##',
+    '###.##.##.##',
+    '###.##.##.##',
+    '############',
+    '############',
+    '.##########.',
+  ],
+  // a butterfly
+  BLUESKY: [
+    '............',
+    '##........##',
+    '###......###',
+    '####....####',
+    '#####..#####',
+    '############',
+    '.##########.',
+    '..###..###..',
+    '.####..####.',
+    '.####..####.',
+    '..##....##..',
+    '............',
+  ],
+  // a bird, facing right
+  TWITTER: [
+    '........##..',
+    '.......#####',
+    '#.....####..',
+    '##....####..',
+    '.##..#####..',
+    '.#########..',
+    '..#######...',
+    '...#####....',
+    '....###.....',
+    '.#####......',
+    '..##........',
+    '............',
+  ],
+  EMAIL: APP_ICONS.SOCIALS,
+};
+
+// the sites, in the order the D-pad moves through them; the email link has
+// no href of its own, see openEmail
+const LINKS = [
+  { name: 'GITHUB', href: 'https://github.com/forkball' },
+  { name: 'LINKEDIN', href: 'https://www.linkedin.com/in/erosdipede/' },
+  { name: 'BLUESKY', href: 'https://bsky.app/profile/forkball.ca' },
+  { name: 'TWITTER', href: 'https://twitter.com/forkball_vg' },
+  { name: 'EMAIL', href: 'mailto:', onClick: openEmail },
+];
+
+// a stack of title blocks, each one a link: the site's mark and name
 const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
   return (
     <div
@@ -17,63 +95,24 @@ const SocialPanel = forwardRef(({ socialPanelIndex, goHome }, ref) => {
       className="handheld-screen__interface__content panel-social flex flex-col h-full w-full overflow-y-auto"
     >
       <div className="handheld-screen__interface__content__body flex flex-col text-left flex-1 mt-4">
-        <div className="flex flex-col flex-1 gap-4">
-          <div>
-            <h2>GITHUB/</h2>
-            <a
-              className={`${socialPanelIndex === 0 && 'selected'} `}
-              href="https://github.com/forkball"
-              target="_blank"
-              rel="noreferrer"
-            >
-              FORKBALL
-            </a>
-          </div>
-          <div>
-            <h2>LINKEDIN/</h2>
-            <a
-              className={`${socialPanelIndex === 1 && 'selected'} `}
-              href="https://www.linkedin.com/in/erosdipede/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              EROS DI PEDE
-            </a>
-          </div>
-          <div>
-            <h2 className="break-all">BLUESKY/</h2>
-            <a
-              className={`${socialPanelIndex === 2 && 'selected'} `}
-              href="https://bsky.app/profile/forkball.ca"
-              target="_blank"
-              rel="noreferrer"
-            >
-              FORKBALL
-            </a>
-          </div>
-          <div>
-            <h2>TWITTER/</h2>
-            <a
-              className={`${socialPanelIndex === 3 && 'selected'} `}
-              href="https://twitter.com/forkball_vg"
-              target="_blank"
-              rel="noreferrer"
-            >
-              FORKBALL_VG
-            </a>
-          </div>
-          <div>
-            <h2>EMAIL/</h2>
-            <a
-              id="cheeky-email"
-              className={`${socialPanelIndex === 4 && 'selected'} `}
-              href="mailto:"
-              onClick={openEmail}
-            >
-              EROSDIPEDE [AT] GMAIL [DOT] COM
-            </a>
-          </div>
-        </div>
+        <ul className="social-links">
+          {LINKS.map(({ name, href, onClick }, index) => (
+            <li key={name}>
+              <a
+                className={`social-link${
+                  socialPanelIndex === index ? ' social-link--selected' : ''
+                }`}
+                href={href}
+                onClick={onClick}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <PixelIcon className="social-link__icon" rows={ICONS[name]} />
+                {name}/
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
       <PageBar
         hints={[

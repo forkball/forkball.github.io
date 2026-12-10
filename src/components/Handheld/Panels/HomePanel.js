@@ -1,10 +1,11 @@
 import React, { forwardRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import PageBar from './PageBar';
+import PixelIcon from './PixelIcon';
 import { APPS } from '../../../constants';
 
 // 12x12 pixel-art icons, one string per row, '#' for a filled pixel
-const ICONS = {
+export const ICONS = {
   ABOUT: [
     '...######...',
     '..########..',
@@ -79,30 +80,6 @@ const ICONS = {
   ],
 };
 
-function PixelIcon({ rows }) {
-  return (
-    <svg
-      className="app-tile__icon"
-      viewBox="0 0 12 12"
-      shapeRendering="crispEdges"
-      aria-hidden="true"
-    >
-      {rows.map((row, y) =>
-        row.split('').map((pixel, x) =>
-          pixel === '#' ? (
-            // eslint-disable-next-line react/no-array-index-key
-            <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />
-          ) : null,
-        ),
-      )}
-    </svg>
-  );
-}
-
-PixelIcon.propTypes = {
-  rows: PropTypes.arrayOf(PropTypes.string).isRequired,
-};
-
 // home screen: a grid of apps, one per section, opened with A or a tap
 const HomePanel = forwardRef(({ homeIndex, openApp, more }, ref) => {
   // short screens can't show every row, so keep the selected app in view
@@ -127,7 +104,9 @@ const HomePanel = forwardRef(({ homeIndex, openApp, more }, ref) => {
               onClick={() => openApp(section)}
             >
               <span className="app-tile__frame">
-                <PixelIcon rows={ICONS[label]} />
+                <span className="app-tile__face">
+                  <PixelIcon className="app-tile__icon" rows={ICONS[label]} />
+                </span>
               </span>
               <span className="app-tile__label">{label}</span>
             </button>
