@@ -40,9 +40,17 @@ const Screen = forwardRef(
     useEffect(() => {
       const content = ref.current;
       if (!content) return undefined;
-      // the panel's bottom padding is empty space, not more to read, so it
-      // doesn't count: otherwise a page that fits shows the arrow anyway
+      // only text still below the visible area counts: the panel's bottom
+      // padding and the space after the last paragraph are empty, so once the
+      // last line is in view the arrow goes, even if the page scrolls further
       const update = () => {
+        const body = content.querySelector('.handheld-screen__interface__content__body');
+        if (body) {
+          setCanScrollDown(
+            body.getBoundingClientRect().bottom > content.getBoundingClientRect().bottom + 4,
+          );
+          return;
+        }
         const padding = parseFloat(window.getComputedStyle(content).paddingBottom) || 0;
         setCanScrollDown(
           content.scrollTop + content.clientHeight < content.scrollHeight - padding - 4,
