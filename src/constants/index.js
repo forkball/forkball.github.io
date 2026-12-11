@@ -26,7 +26,7 @@ export const PROJECTS = [
   {
     name: 'ON DECK',
     blurb: 'A smart movie recommendation app.',
-    link: 'https://on-deck-ten.vercel.app',
+    link: 'https://whatsondeck.net',
   },
   {
     name: 'DRAFT PARTY',
