@@ -109,7 +109,6 @@ $page-bar-height: 28px;
       }
       &__body {
           hyphens: auto;
-          margin-bottom: 48px;
           &__section {
             margin-bottom: 16px;
             h2 {
@@ -133,6 +132,13 @@ $page-bar-height: 28px;
     }
   }
 }
+
+// the entry header's text column: space between its phrases, and how a
+// wrapped phrase's lines sit. Each phrase gets back as padding the room a
+// 1.5 line height would have put between its lines
+$info-gap: 6px;
+$phrase-line-height: 1.15;
+$phrase-padding: (1.5 - $phrase-line-height) / 2 * 1em;
 
 // Pokédex entry header: sprite on the left, name, title and stats on the right
 // the framed sprite and the text beside it share a top and bottom edge
@@ -160,25 +166,24 @@ $page-bar-height: 28px;
     @media (max-width: 500px) {
       padding-right: 4px;
     }
-    // the sprite is 153x144 pixel art: whole-number scale, no smoothing
+    // the sprite is 153x144 pixel art. These are the sizes it aims for;
+    // BioPanel then nudges each to a whole number of screen pixels per art
+    // pixel, so every pixel comes out the same size on any display. The
+    // height follows the image's own shape
     img {
       width: 153px;
-      height: 144px;
       image-rendering: pixelated;
       // the tablet screen is only 360px wide: at full size the name and
       // title beside the framed sprite get cut off
       @include tablet {
         width: 96px;
-        height: 90px;
       }
       // phones: a little smaller, so the name still fits on one line
       @media (max-width: 500px) {
         width: 90px;
-        height: 85px;
       }
       @media (max-width: 360px) {
         width: 68px;
-        height: 64px;
       }
     }
   }
@@ -190,6 +195,12 @@ $page-bar-height: 28px;
     // the name starts level with the frame's top and the last line ends level
     // with its bottom, even where the sprite is taller than the text
     justify-content: space-between;
+    // a phrase that wraps keeps its lines close together, while separate
+    // phrases stay as far apart as at the usual 1.5 line height
+    p {
+      line-height: $phrase-line-height;
+      padding: $phrase-padding 0;
+    }
     // the font leaves room above its capitals and below its baseline: pull
     // the first and last lines out by that much so the letters, not their
     // line boxes, meet the frame's edges
@@ -199,7 +210,7 @@ $page-bar-height: 28px;
     p:last-child {
       margin-bottom: -0.34em;
     }
-    gap: 6px;
+    gap: $info-gap;
     @include tablet {
       p {
         font-size: 14px;
@@ -216,14 +227,15 @@ $page-bar-height: 28px;
       }
     }
   }
-  // label / value pair; consecutive stats sit close together like the
-  // Pokédex's HT / WT lines
+  // label / value pair; consecutive stats sit as close as the lines of a
+  // wrapped phrase, like the Pokédex's HT / WT lines: the second takes back
+  // the column's gap and the padding between the two
   &__stat {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     & + & {
-      margin-top: -4px;
+      margin-top: calc(-#{$info-gap} - #{2 * $phrase-padding});
     }
   }
 }
@@ -300,7 +312,6 @@ $page-bar-height: 28px;
     }
     .dex-entry__portrait img {
       width: 68px;
-      height: 64px;
     }
     .dex-entry__info p {
       font-size: 11px;
