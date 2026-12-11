@@ -223,14 +223,15 @@ $page-bar-height: 28px;
       }
     }
   }
-  // label / value pair; consecutive stats sit close together like the
-  // Pokédex's HT / WT lines
+  // label / value pair; consecutive stats sit as close as the lines of a
+  // wrapped phrase, like the Pokédex's HT / WT lines: the second takes back
+  // the column's gap and both phrases' padding
   &__stat {
     display: flex;
     justify-content: space-between;
     gap: 12px;
     & + & {
-      margin-top: -4px;
+      margin-top: calc(-6px - 0.35em);
     }
   }
 }
