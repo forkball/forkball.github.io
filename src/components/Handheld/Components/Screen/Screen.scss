@@ -160,25 +160,25 @@ $page-bar-height: 28px;
     @media (max-width: 500px) {
       padding-right: 4px;
     }
-    // the sprite is 153x144 pixel art: whole-number scale, no smoothing
+    // the sprite is 153x144 pixel art. These are the sizes it aims for;
+    // BioPanel then nudges it to a whole number of screen pixels per art
+    // pixel, so every pixel comes out the same size on any display
     img {
-      width: 153px;
-      height: 144px;
+      --portrait-width: 153px;
+      width: var(--portrait-width);
+      height: calc(var(--portrait-width) * 144 / 153);
       image-rendering: pixelated;
       // the tablet screen is only 360px wide: at full size the name and
       // title beside the framed sprite get cut off
       @include tablet {
-        width: 96px;
-        height: 90px;
+        --portrait-width: 96px;
       }
       // phones: a little smaller, so the name still fits on one line
       @media (max-width: 500px) {
-        width: 90px;
-        height: 85px;
+        --portrait-width: 90px;
       }
       @media (max-width: 360px) {
-        width: 68px;
-        height: 64px;
+        --portrait-width: 68px;
       }
     }
   }
@@ -299,8 +299,7 @@ $page-bar-height: 28px;
       gap: 6px;
     }
     .dex-entry__portrait img {
-      width: 68px;
-      height: 64px;
+      --portrait-width: 68px;
     }
     .dex-entry__info p {
       font-size: 11px;
