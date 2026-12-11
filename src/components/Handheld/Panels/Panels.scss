@@ -1,13 +1,6 @@
 @import "../../../styles/colors.scss";
 @import "../../../styles/mixins/pixel-frame.scss";
 
-.panel-social {
-    // no blank space after the last link: the list should fit without scrolling
-    .handheld-screen__interface__content__body {
-        margin-bottom: 0;
-    }
-}
-
 // full-width title blocks, short of the edge by the selected block's shadow
 .social-links {
     display: grid;
@@ -210,10 +203,7 @@
 
 // projects: a title block linking to each, with a short line about it below
 .panel-projects {
-    // no blank space after the last project: when the whole list fits, the
-    // page shouldn't scroll or show the down arrow
     .handheld-screen__interface__content__body {
-        margin-bottom: 0;
         // room for the selected block's shadow
         padding-right: 4px;
     }
