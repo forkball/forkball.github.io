@@ -136,8 +136,8 @@ function Device({ classes }) {
   // open an app from the top, as a history entry so the phone's or
   // browser's back button closes it instead of leaving the site. Swapping
   // one app for another replaces that entry, so back still goes home
-  const openSection = (section, { replace = false } = {}) => {
-    pointHomeAt(section);
+  const openSection = (section, { replace = false, keepHomeCursor = false } = {}) => {
+    if (!keepHomeCursor) pointHomeAt(section);
     setPanelSet(section);
     setSectionPosition(0);
     if (replace) window.history.replaceState({ section }, '');
@@ -230,10 +230,11 @@ function Device({ classes }) {
   ];
   const displaySettings = useMemo(() => ({ tipMode, showHomeButton }), [tipMode, showHomeButton]);
 
-  // start opens settings from anywhere, and closes them back to where you were
+  // start opens settings from anywhere, and closes them back to where you
+  // were; from the home screen the cursor stays on the tile it was on
   const onStartPress = () => {
     if (panelSet === SECTIONS.SETTINGS) goHome();
-    else openSection(SECTIONS.SETTINGS);
+    else openSection(SECTIONS.SETTINGS, { keepHomeCursor: onHome });
   };
 
   // select flips to the next app, skipping settings; from the home screen
