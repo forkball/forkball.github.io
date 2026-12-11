@@ -190,6 +190,13 @@ $page-bar-height: 28px;
     // the name starts level with the frame's top and the last line ends level
     // with its bottom, even where the sprite is taller than the text
     justify-content: space-between;
+    // a phrase that wraps keeps its lines close together; the room the
+    // usual 1.5 line height would add between lines goes above and below
+    // each phrase instead, so separate phrases stay as far apart as before
+    p {
+      line-height: 1.15;
+      padding: 0.175em 0;
+    }
     // the font leaves room above its capitals and below its baseline: pull
     // the first and last lines out by that much so the letters, not their
     // line boxes, meet the frame's edges
